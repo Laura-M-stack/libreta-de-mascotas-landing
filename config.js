@@ -1,0 +1,21 @@
+// Datos de venta en un solo lugar: si cambia el precio o un link, se cambia acá
+// y se actualiza toda la página (botones, textos y la página de términos).
+window.CONFIG = {
+  /** Publicación de Mercado Libre. Mientras esté vacío, el botón de comprar lleva a la sección de precio. */
+  URL_COMPRA: '',
+
+  /**
+   * Instalador. Apunta siempre a la última versión del repo público
+   * Laura-M-stack/libreta-de-mascotas-descargas: el archivo del release se tiene que
+   * llamar exactamente Libreta-de-Mascotas-setup.exe.
+   */
+  URL_DESCARGA: 'https://github.com/Laura-M-stack/libreta-de-mascotas-descargas/releases/latest/download/Libreta-de-Mascotas-setup.exe',
+
+  /** Tiene que coincidir con la publicación de Mercado Libre. */
+  PRECIO: '$14.900',
+
+  DIAS_PRUEBA: 14,
+
+  /** Si queda vacío, la página no muestra mail y el contacto es solo por el chat de Mercado Libre. */
+  EMAIL_SOPORTE: '',
+}
