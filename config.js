@@ -2,7 +2,7 @@
 // y se actualiza toda la página (botones, textos y la página de términos).
 window.CONFIG = {
   /** Publicación de Mercado Libre. Mientras esté vacío, el botón de comprar lleva a la sección de precio. */
-  URL_COMPRA: '',
+  URL_COMPRA: 'https://articulo.mercadolibre.com.ar/MLA-2332777937-libreta-sanitaria-mascotas-vacunas-software-para-pc-windows-_JM',
 
   /**
    * Instalador. Apunta siempre a la última versión del repo público
