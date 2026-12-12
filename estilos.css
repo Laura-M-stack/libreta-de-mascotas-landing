@@ -1,3 +1,10 @@
+/* Letras propias (woff2 en /fuentes), para que se vean igual en Windows, Mac y el celular */
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 600; font-display: swap; src: url('fuentes/nunito-600.woff2') format('woff2'); }
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 700; font-display: swap; src: url('fuentes/nunito-700.woff2') format('woff2'); }
+@font-face { font-family: 'Nunito Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('fuentes/nunito-sans-400.woff2') format('woff2'); }
+@font-face { font-family: 'Nunito Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url('fuentes/nunito-sans-600.woff2') format('woff2'); }
+@font-face { font-family: 'Nunito Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url('fuentes/nunito-sans-700.woff2') format('woff2'); }
+
 /* Libreta de Mascotas: mismos colores y letra que la app (paleta Miel, letra Amable) */
 :root {
   --fondo: #f6f1ea;
@@ -11,8 +18,8 @@
   --acento-suave: #eee4d1;
   --cinta: #2f6e74;
   --exito: #217343;
-  --titulo: Candara, 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
-  --cuerpo: Corbel, 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --titulo: 'Nunito', Candara, 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --cuerpo: 'Nunito Sans', Corbel, 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
   --radio: 16px;
   --sombra: 0 24px 60px rgba(54, 46, 33, 0.16), 0 4px 14px rgba(54, 46, 33, 0.08);
   /* Huellitas en diagonal, como el sello de la tapa de la app */
