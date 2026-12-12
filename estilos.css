@@ -71,7 +71,13 @@ a { color: var(--acento); }
 .pila-3 { position: relative; width: 88%; margin-top: 1rem; }
 
 .aviso-celu { display: none; margin-top: 1rem; padding: 0.8rem 1rem; border-radius: 12px; background: var(--acento-suave); font-size: 0.92rem; }
-@media (hover: none) and (pointer: coarse) { .aviso-celu { display: block; } }
+.solo-celu { display: none; }
+/* En el celular no tiene sentido bajar un .exe: se ve el precio en lugar de la descarga */
+@media (hover: none) and (pointer: coarse) {
+  .aviso-celu { display: block; }
+  .solo-compu { display: none; }
+  .solo-celu { display: inline-flex; }
+}
 
 /* Ventana de captura */
 .ventana { margin: 0; border-radius: var(--radio); overflow: hidden; box-shadow: var(--sombra); border: 1px solid var(--borde); background: var(--tarjeta); }
