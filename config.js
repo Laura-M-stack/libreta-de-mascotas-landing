@@ -17,5 +17,5 @@ window.CONFIG = {
   DIAS_PRUEBA: 14,
 
   /** Si queda vacío, la página no muestra mail y el contacto es solo por el chat de Mercado Libre. */
-  EMAIL_SOPORTE: '',
+  EMAIL_SOPORTE: 'lauraymh000@gmail.com',
 }
