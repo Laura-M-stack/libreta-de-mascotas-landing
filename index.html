@@ -17,6 +17,8 @@
   <meta name="theme-color" content="#885e16" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="apple-touch-icon" href="img/icono-180.png" />
+  <link rel="preload" href="fuentes/nunito-sans-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fuentes/nunito-600.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="estilos.css" />
   <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -35,7 +37,8 @@
         <a href="#precio">Precio</a>
         <a href="#preguntas">Preguntas</a>
       </nav>
-      <a class="boton boton-chico" data-descarga href="#">Descargar gratis</a>
+      <a class="boton boton-chico solo-compu" data-descarga href="#">Descargar gratis</a>
+      <a class="boton boton-chico solo-celu" href="#precio">Ver precio</a>
     </div>
   </header>
 
@@ -51,17 +54,17 @@
             Todo lo de cada mascota, en un solo lugar.
           </p>
           <div class="acciones">
-            <a class="boton" data-descarga href="#">Descargar gratis</a>
+            <a class="boton solo-compu" data-descarga href="#">Descargar gratis</a>
             <a class="boton boton-secundario" data-compra href="#precio">Comprar licencia</a>
           </div>
           <p class="nota"><span data-dias>14</span> días de prueba con todo incluido · Windows 10 y 11 · Pago único</p>
           <p class="aviso-celu">¿Estás en el celular? Libreta de Mascotas se instala en una compu con Windows: abrí esta página desde ahí para descargarla.</p>
         </div>
         <div class="hero-pila">
-          <figure class="ventana pila-1" aria-hidden="true"><img src="img/oscuro.webp" width="1440" height="900" alt="" /></figure>
-          <figure class="ventana pila-2" aria-hidden="true"><img src="img/mascotas.webp" width="1440" height="900" alt="" /></figure>
+          <figure class="ventana pila-1" aria-hidden="true"><img src="img/oscuro.webp" width="1440" height="900" loading="lazy" alt="" /></figure>
+          <figure class="ventana pila-2" aria-hidden="true"><img src="img/mascotas.webp" width="1440" height="900" loading="lazy" alt="" /></figure>
           <figure class="ventana pila-3">
-            <img src="img/proximos.webp" width="1440" height="900" alt="Pantalla Próximos: el antibiótico de Toby en curso, la antirrábica atrasada y la pipeta y el antiparasitario de esta semana, con botones para marcarlos como hechos. Detrás, la misma app con otros colores: rosa y oscuro" />
+            <img src="img/proximos.webp" width="1440" height="900" fetchpriority="high" alt="Pantalla Próximos: el antibiótico de Toby en curso, la antirrábica atrasada y la pipeta y el antiparasitario de esta semana, con botones para marcarlos como hechos. Detrás, la misma app con otros colores: rosa y oscuro" />
           </figure>
         </div>
       </div>
@@ -208,7 +211,7 @@
           </ul>
           <div class="acciones acciones-centro">
             <a class="boton" data-compra href="#precio">Comprar en Mercado Libre</a>
-            <a class="boton boton-secundario" data-descarga href="#">Probar gratis primero</a>
+            <a class="boton boton-secundario solo-compu" data-descarga href="#">Probar gratis primero</a>
           </div>
           <p class="nota">¿Y si no la compro? Al terminar la prueba no perdés nada: seguís viendo e imprimiendo las fichas y podés guardar una copia. Solo no se pueden cargar ni cambiar cosas.</p>
         </div>
@@ -252,7 +255,7 @@
           </details>
           <details>
             <summary><span>¿Puedo usarla en dos computadoras?</span></summary>
-            <p>Cada licencia es para una computadora. Si cambiás de compu, te llevás la carpeta Documentos\Libreta de Mascotas, recuperás la copia desde Ajustes y me escribís por el chat de la compra con el código nuevo.</p>
+            <p>Cada licencia es para una computadora: para usarla en dos, comprás dos licencias. Si cambiás de compu, primero tocás "Hacer una ahora" en Ajustes, para que la copia tenga lo último. Después te llevás la carpeta Documentos\Libreta de Mascotas, recuperás la copia desde Ajustes y me escribís por el chat de la compra con el código nuevo: te la reactivo sin costo.</p>
           </details>
           <details>
             <summary><span>¿Y si se me rompe la compu?</span></summary>
@@ -260,7 +263,7 @@
           </details>
           <details>
             <summary><span>¿Tiene suscripción?</span></summary>
-            <p>No. Pagás una vez y es tuya. Sin cuotas mensuales y sin que te corten el acceso.</p>
+            <p>No. Pagás una vez y es tuya. Sin suscripción y sin que te corten el acceso.</p>
           </details>
         </div>
       </div>
@@ -274,7 +277,7 @@
         <h2>Empezá hoy la libreta de tus mascotas</h2>
         <p class="bajada">Descargala gratis y usala <span data-dias>14</span> días. Si te sirve, la activás y seguís donde estabas.</p>
         <div class="acciones acciones-centro">
-          <a class="boton" data-descarga href="#">Descargar gratis</a>
+          <a class="boton solo-compu" data-descarga href="#">Descargar gratis</a>
           <a class="boton boton-secundario" data-compra href="#precio">Comprar licencia</a>
         </div>
       </div>
