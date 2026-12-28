@@ -17,5 +17,8 @@ window.CONFIG = {
   DIAS_PRUEBA: 14,
 
   /** Si queda vacío, la página no muestra mail y el contacto es solo por el chat de Mercado Libre. */
+  /** Asunto con el que se abre el mail desde la página. */
+  ASUNTO_MAIL: 'Consulta sobre Libreta de Mascotas',
+
   EMAIL_SOPORTE: 'lauraymh000@gmail.com',
 }

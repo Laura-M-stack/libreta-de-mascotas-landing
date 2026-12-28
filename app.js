@@ -14,12 +14,36 @@
   document.querySelectorAll('[data-precio]').forEach((el) => (el.textContent = c.PRECIO))
   document.querySelectorAll('[data-dias]').forEach((el) => (el.textContent = String(c.DIAS_PRUEBA)))
 
-  // Contacto: con mail, se muestra; sin mail, se esconden las partes que lo nombran
+  // Contacto: con mail, el link dice «por mail» y abre el programa de mail (la dirección no se
+  // muestra escrita); sin mail, se esconden las partes que lo nombran.
   document.querySelectorAll('[data-si-email]').forEach((el) => {
     if (!c.EMAIL_SOPORTE) return el.remove()
-    el.querySelectorAll('[data-email]').forEach((a) => {
-      a.textContent = c.EMAIL_SOPORTE
-      a.setAttribute('href', `mailto:${c.EMAIL_SOPORTE}`)
+    const asunto = c.ASUNTO_MAIL ? `?subject=${encodeURIComponent(c.ASUNTO_MAIL)}` : ''
+    el.querySelectorAll('[data-email]').forEach((a) => a.setAttribute('href', `mailto:${c.EMAIL_SOPORTE}${asunto}`))
+    // «Copiar mail», para quien no tiene un programa de mail configurado. Solo si no se puede
+    // copiar aparece la dirección, en un campo para copiarla a mano.
+    el.querySelectorAll('[data-copiar-email]').forEach((boton) => {
+      const estado = el.querySelector('[data-copiar-estado]')
+      boton.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(c.EMAIL_SOPORTE)
+          boton.textContent = 'Mail copiado'
+          if (estado) estado.textContent = 'Dirección de mail copiada'
+          setTimeout(() => {
+            boton.textContent = 'Copiar mail'
+            if (estado) estado.textContent = ''
+          }, 2500)
+        } catch {
+          const campo = document.createElement('input')
+          campo.readOnly = true
+          campo.value = c.EMAIL_SOPORTE
+          campo.className = 'mail-manual'
+          campo.setAttribute('aria-label', 'Dirección de mail para copiar')
+          boton.replaceWith(campo)
+          campo.focus()
+          campo.select()
+        }
+      })
     })
   })
 
