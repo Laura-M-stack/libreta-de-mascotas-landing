@@ -14,12 +14,30 @@
   document.querySelectorAll('[data-precio]').forEach((el) => (el.textContent = c.PRECIO))
   document.querySelectorAll('[data-dias]').forEach((el) => (el.textContent = String(c.DIAS_PRUEBA)))
 
-  // Contacto: con mail, se muestra; sin mail, se esconden las partes que lo nombran
+  // Contacto: sin mail, se esconden las partes que lo nombran. Con mail:
+  //   [data-email]        muestra la dirección (solo en términos y privacidad, ver README)
+  //   [data-email-boton]  link con su propio texto ("Escribime por mail") que abre el correo con el asunto escrito
+  //   [data-copiar-email] copia la dirección, para quien no tiene un programa de correo configurado
+  const mailto = (asunto) => `mailto:${c.EMAIL_SOPORTE}${asunto ? `?subject=${encodeURIComponent(asunto)}` : ''}`
   document.querySelectorAll('[data-si-email]').forEach((el) => {
     if (!c.EMAIL_SOPORTE) return el.remove()
     el.querySelectorAll('[data-email]').forEach((a) => {
       a.textContent = c.EMAIL_SOPORTE
-      a.setAttribute('href', `mailto:${c.EMAIL_SOPORTE}`)
+      a.setAttribute('href', mailto())
+    })
+    el.querySelectorAll('[data-email-boton]').forEach((a) => a.setAttribute('href', mailto(a.dataset.asunto)))
+    el.querySelectorAll('[data-copiar-email]').forEach((b) => {
+      const texto = b.textContent
+      b.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(c.EMAIL_SOPORTE)
+          b.textContent = '¡Copiado!'
+          setTimeout(() => (b.textContent = texto), 2000)
+        } catch {
+          // Sin permiso para el portapapeles: se muestra el mail para copiarlo a mano
+          window.prompt('No se pudo copiar solo. Copiá el mail desde acá:', c.EMAIL_SOPORTE)
+        }
+      })
     })
   })
 

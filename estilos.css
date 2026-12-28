@@ -163,6 +163,9 @@ a { color: var(--acento); }
 .pie-fila { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .pie nav { display: flex; gap: 1.2rem; flex-wrap: wrap; }
 .pie a { color: var(--tinta-suave); }
+.pie-mail { display: inline-flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.pie-copiar { font: inherit; font-size: 0.85em; color: var(--tinta-suave); background: none; border: 1px solid var(--borde); border-radius: 999px; padding: 0.15rem 0.7rem; cursor: pointer; }
+.pie-copiar:hover, .pie-copiar:focus-visible { color: var(--tinta, inherit); border-color: currentColor; }
 
 /* Páginas legales */
 .legal { padding: 3.5rem 0 5rem; }
